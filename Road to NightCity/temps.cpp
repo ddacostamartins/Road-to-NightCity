@@ -1,4 +1,4 @@
-#include "Temps.h"
+#include "temps.h"
 
 void Temps::update() {
 	precedent = maintenant;

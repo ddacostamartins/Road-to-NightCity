@@ -102,17 +102,17 @@ bool Affichage::texture()
 	return true;
 }
 
-bool Affichage::deplacementaffichage(Event event, const Temps& temps) {
-	carre.x -= event.dx * vitesseDrone * temps.deltaTemps;
-	carre.x = std::clamp(carre.x, depart.x - margeDrone, depart.x + margeDrone);
-	carre.y += event.dy * vitesseDrone * temps.deltaTemps;
-	carre.y = std::clamp(carre.y, 0.0f, static_cast<float>(hauteur) - carre.h);
-
-	if (event.dx != 0.0f) {
-		sky.x = std::fmod(sky.x + event.dx * vitesseDrone * temps.deltaTemps * vitessesky, sky.w);
-		farB.x = std::fmod(farB.x + event.dx * vitesseDrone * temps.deltaTemps * vitessefarB, farB.w);
-		midB.x = std::fmod(midB.x + event.dx * vitesseDrone * temps.deltaTemps * vitessemid, midB.w);
-		rooftops.x = std::fmod(rooftops.x + event.dx * vitesseDrone * temps.deltaTemps * vitesserooftops, rooftops.w);
+bool Affichage::deplacementParralaxe(Event event, const Temps& temps) {
+	if (event.actif) {
+		sky.x = std::fmod(sky.x + (event.dx-100) * temps.deltaTemps * vitessesky, sky.w);
+		farB.x = std::fmod(farB.x + (event.dx-100) * temps.deltaTemps * vitessefarB, farB.w);
+		midB.x = std::fmod(midB.x + (event.dx-100) * temps.deltaTemps * vitessemid, midB.w);
+		rooftops.x = std::fmod(rooftops.x + (event.dx-100) * temps.deltaTemps * vitesserooftops, rooftops.w);
 	}
+	return true;
+}
+
+bool Affichage::deplacementaffichage(Event event, const Temps& temps) {
+	deplacementParralaxe(event, temps);
 	return true;
 }

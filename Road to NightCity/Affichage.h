@@ -11,8 +11,6 @@ public:
 	int hauteur = 400;
 	float largeurCouche = 800.0f;
 	float hauteurCouche = 400.0f;
-	float vitesseDrone = 120.0f;
-	float margeDrone = 100.0f;
 
 	float vitessesky = 0.1f;
 	float vitessefarB = 0.35f;
@@ -20,7 +18,10 @@ public:
 	float vitesserooftops = 1.0f;
 
 	const SDL_FRect depart{ 368.0f, 268.0f, 128.0f, 128.0f };
-	SDL_FRect carre = depart;
+	SDL_FRect Drone = depart;
+
+	const SDL_FRect carre = { 368.0f, 268.0f, 128.0f, 128.0f };
+	SDL_FRect Enemie[i] = {0.0f, 0.0f, 128.0f, 128.0f};
 
 	SDL_FRect sky = { 0.0f, 0.0f, largeurCouche, hauteurCouche };
 	SDL_FRect farB = { 0.0f, 0.0f, largeurCouche, hauteurCouche };
@@ -34,6 +35,19 @@ public:
 	{ 196.0f, 390.0f, 98.0f, 90.0f }, { 98.0f, 390.0f, 98.0f, 90.0f },
 	{ 0.0f, 390.0f, 98.0f, 90.0f }
 	};
+	SDL_FRect DroneframesAttack[15] = {
+	{ 0.0f, 0.0f, 98.0f, 90.0f }, { 98.0f, 0.0f, 98.0f, 90.0f },
+	{ 196.0f, 0.0f, 98.0f, 90.0f }, { 294.0f, 0.0f, 98.0f, 90.0f },
+	{ 392.0f, 0.0f, 98.0f, 90.0f }, { 490.0f, 0.0f, 98.0f, 90.0f },
+	{ 588.0f, 0.0f, 98.0f, 90.0f }, { 686.0f, 0.0f, 98.0f, 90.0f },
+	{ 588.0f, 0.0f, 98.0f, 90.0f }, { 490.0f, 0.0f, 98.0f, 90.0f },
+	{ 392.0f, 0.0f, 98.0f, 90.0f }, { 294.0f, 0.0f, 98.0f, 90.0f },
+	{ 196.0f, 0.0f, 98.0f, 90.0f }, { 98.0f, 0.0f, 98.0f, 90.0f },
+	{ 0.0f, 0.0f, 98.0f, 90.0f }
+	};
+	SDL_FRect Projectileframes[1] = {
+	{ 784.0f, 0.0f, 98.0f, 90.0f }
+	};
 
 	SDL_Window* window = nullptr;
 	SDL_Renderer* rendu = nullptr;
@@ -41,6 +55,7 @@ public:
 
 	SDL_Texture* chargerImage(SDL_Renderer* rendu, const char* nom);
 	bool deplacementaffichage(Event event, const Temps& temps);
+	bool deplacementParralaxe(Event event, const Temps& temps);
 	bool affichage();
 	bool texture();
 	void init();

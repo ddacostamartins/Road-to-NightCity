@@ -10,21 +10,19 @@ void Event::handlingevent(Temps& temps) { // Reçoit le temps par référence
 		}
 		if (events.type == SDL_EVENT_KEY_DOWN && !events.key.repeat) {
 			switch (events.key.scancode) {
-			case SDL_SCANCODE_RIGHT:
-				retournementDrone = SDL_FLIP_NONE;
-				break;
-			case SDL_SCANCODE_LEFT:
-				retournementDrone = SDL_FLIP_HORIZONTAL;
-				break;
 			case SDL_SCANCODE_ESCAPE:
 				actif = false;
 				break;
 			default:
 				break;
 			}
+			if (events.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
+				if (events.button.button == SDL_BUTTON_LEFT) {
+					player.Shoot();
+				}
 		}
 	}
-	
+
 	// Maintenant deltaTemps va fonctionner car l'objet "temps" persiste entre les frames !
 	timerAnim += temps.deltaTemps;
 	if (timerAnim >= vitesseAnim) {

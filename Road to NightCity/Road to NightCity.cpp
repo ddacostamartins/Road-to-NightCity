@@ -8,12 +8,14 @@
 #include <iostream>
 #include "Event.h"
 #include "temps.h"
+#include "Deplacement.h"
 
 int main(int, char**)
 {
 	Event event;
 	Temps temps;
 	Affichage affichage;
+	Deplacement deplacement;
 	affichage.init();
 
 	auto dessinerCouche = [&](SDL_Texture* image, const SDL_FRect& rectangle) {
@@ -27,8 +29,10 @@ int main(int, char**)
 	while (event.actif) {
 		temps.update();
 
+
 		event.handlingevent(temps);
 		affichage.deplacementaffichage(event, temps);
+		deplacement.deplacerDrone(event, temps, affichage);
 
 		SDL_SetRenderDrawColor(affichage.rendu, 0, 0, 0, 0);
 		SDL_RenderClear(affichage.rendu);
@@ -38,7 +42,7 @@ int main(int, char**)
 		dessinerCouche(affichage.imagemidB, affichage.midB);
 		dessinerCouche(affichage.imagerooftops, affichage.rooftops);
 
-		SDL_RenderTextureRotated(affichage.rendu, affichage.imageDrone, &affichage.Droneframesidle[event.frameActuelle], &affichage.carre, 0.0, nullptr, event.retournementDrone);
+		SDL_RenderTextureRotated(affichage.rendu, affichage.imageDrone, &affichage.Droneframesidle[event.frameActuelle], &affichage.Drone, 0.0, nullptr, event.retournementDrone);
 		SDL_RenderPresent(affichage.rendu);
 	}
 

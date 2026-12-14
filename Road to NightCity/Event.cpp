@@ -24,7 +24,7 @@ void Event::handlingevent(Temps& temps) { // Reçoit le temps par référence
 			}
 		}
 	}
-
+	
 	// Maintenant deltaTemps va fonctionner car l'objet "temps" persiste entre les frames !
 	timerAnim += temps.deltaTemps;
 	if (timerAnim >= vitesseAnim) {

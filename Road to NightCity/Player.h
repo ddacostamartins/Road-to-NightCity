@@ -4,4 +4,4 @@ class Player :
     public Entity
 {
 };
-
+//Fonctions a modifier : movement

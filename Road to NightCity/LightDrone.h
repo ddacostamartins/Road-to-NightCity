@@ -3,5 +3,6 @@
 class LightDrone :
     public Enemy
 {
+
 };
 

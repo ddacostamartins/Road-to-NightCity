@@ -3,5 +3,8 @@
 class Enemy :
     public Entity
 {
+    int i = 0;
+    virtual int Pointsondeath();
+    int EnnemiesNumber = i;
 };
 

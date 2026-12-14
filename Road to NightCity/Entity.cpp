@@ -6,5 +6,6 @@ void Entity::TakeDamage(int amount)
         m_health = 0;
 }
 void Entity::Shoot() {
-
+	SDL_FRect projectile{ projectileX, projectileY, projectileWide, projectileHeight };
+    
 }

@@ -1,6 +1,6 @@
 #pragma once
-#include "Projectile.h"
 #include "temps.h"
+#include <SDL3/SDL_rect.h>
 class Entity
 {
 protected:
@@ -22,7 +22,7 @@ public:
     bool Alive() const { return m_health > 0; }
     virtual void TakeDamage(int amount);
 
-    void Shoot();
+    const SDL_FRect projectile{ projectileX, projectileY, projectileWide, projectileHeight };
 };
 
 //Fonctions a rajouter : Shoot, Movement, 

@@ -9,13 +9,15 @@
 #include "Event.h"
 #include "temps.h"
 #include "Deplacement.h"
+#include "Entity.h"
 
 int main(int, char**)
 {
 	Event event;
 	Temps temps;
 	Affichage affichage;
-	Deplacement deplacement;
+	Entity entity;
+	Player player;
 	affichage.init();
 
 	auto dessinerCouche = [&](SDL_Texture* image, const SDL_FRect& rectangle) {
@@ -28,11 +30,11 @@ int main(int, char**)
 
 	while (event.actif) {
 		temps.update();
-
-
+		player.touchesdeplacement();
+		//player.touchestire();
 		event.handlingevent(temps);
-		affichage.deplacementaffichage(event, temps);
-		deplacement.deplacerDrone(event, temps, affichage);
+		affichage.deplacementaffichage(temps);
+		player.deplacerDrone(temps, affichage);
 
 		SDL_SetRenderDrawColor(affichage.rendu, 0, 0, 0, 0);
 		SDL_RenderClear(affichage.rendu);
@@ -43,7 +45,7 @@ int main(int, char**)
 		dessinerCouche(affichage.imagerooftops, affichage.rooftops);
 
 		SDL_RenderTexture(affichage.rendu, affichage.imageDrone, &affichage.Droneframesidle[event.frameActuelle], &affichage.Drone);
-		SDL_RenderTexture(affichage.rendu, affichage.Imageprojectile, &affichage.Projectileframes[0], &affichage.carre);
+		SDL_RenderTexture(affichage.rendu, affichage.Imageprojectile, &affichage.Projectileframes[0], &entity.projectile);
 		SDL_RenderPresent(affichage.rendu);
 	}
 

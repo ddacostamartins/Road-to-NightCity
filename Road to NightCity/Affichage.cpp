@@ -4,7 +4,6 @@
 #include <string>
 #include <cmath>
 #include "Affichage.h"
-#include "Event.h"
 #include <iostream>
 #include "temps.h"
 
@@ -118,17 +117,17 @@ bool Affichage::texture()
 	return true;
 }
 
-bool Affichage::deplacementParralaxe(Event event, const Temps& temps) {
-	if (event.actif) {
-		sky.x = std::fmod(sky.x + (event.dx-100) * temps.deltaTemps * vitessesky, sky.w);
-		farB.x = std::fmod(farB.x + (event.dx-100) * temps.deltaTemps * vitessefarB, farB.w);
-		midB.x = std::fmod(midB.x + (event.dx-100) * temps.deltaTemps * vitessemid, midB.w);
-		rooftops.x = std::fmod(rooftops.x + (event.dx-100) * temps.deltaTemps * vitesserooftops, rooftops.w);
+bool Affichage::deplacementParralaxe(Temps& temps) {
+    {
+		sky.x = std::fmod(sky.x + (-100) * temps.deltaTemps * vitessesky, sky.w);
+		farB.x = std::fmod(farB.x + (-100) * temps.deltaTemps * vitessefarB, farB.w);
+		midB.x = std::fmod(midB.x + (-100) * temps.deltaTemps * vitessemid, midB.w);
+		rooftops.x = std::fmod(rooftops.x + (-100) * temps.deltaTemps * vitesserooftops, rooftops.w);
 	}
 	return true;
 }
 
-bool Affichage::deplacementaffichage(Event event, const Temps& temps) {
-	deplacementParralaxe(event, temps);
+bool Affichage::deplacementaffichage(Temps& temps) {
+	deplacementParralaxe(temps);
 	return true;
 }

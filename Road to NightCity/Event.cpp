@@ -3,6 +3,9 @@
 void Event::handlingevent(Temps& temps) { // Reçoit le temps par référence
 	// NE PAS faire "Temps temps;" ici !
 
+	Affichage affichage; // Créez une instance d'Affichage ici si nécessaire
+	Player player; // Créez une instance de Player ici si nécessaire
+
 	SDL_Event events;
 	while (SDL_PollEvent(&events)) {
 		if (events.type == SDL_EVENT_QUIT) {
@@ -16,10 +19,15 @@ void Event::handlingevent(Temps& temps) { // Reçoit le temps par référence
 			default:
 				break;
 			}
-			//if (events.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
-				//if (events.button.button == SDL_BUTTON_LEFT) {
-					//player.Shoot();
-				//}
+			if (events.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
+				if (events.button.button == SDL_BUTTON_LEFT) {
+					if (!SDL_ConvertEventToRenderCoordinates(affichage.rendu, &events)) {
+						SDL_Log("Erreur lors de la conversion des coordonnées de l'événement : %s", SDL_GetError());
+					}
+					player.deplacerPlayerprojectile(temps, *static_cast<Affichage*>(nullptr)); // Passe nullptr pour Affichage si nécessaire
+					
+				}
+			}
 		}
 	}
 
@@ -30,7 +38,4 @@ void Event::handlingevent(Temps& temps) { // Reçoit le temps par référence
 		frameActuelle = (frameActuelle + 1) % 11;
 	}
 
-	const bool* touches = SDL_GetKeyboardState(nullptr);
-	dx = static_cast<float>(touches[SDL_SCANCODE_LEFT]) - static_cast<float>(touches[SDL_SCANCODE_RIGHT]);
-	dy = static_cast<float>(touches[SDL_SCANCODE_DOWN]) - static_cast<float>(touches[SDL_SCANCODE_UP]);
 }

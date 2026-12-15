@@ -4,6 +4,7 @@
 #include <SDL3/SDL.h>
 #include <algorithm>
 #include "temps.h"
+#include "Player.h"
 
 class Event
 {
@@ -15,10 +16,6 @@ public:
 	float timerAnim = 0.0f;
 	float vitesseAnim = 0.1f;
 
-	float dx = 0.0f;
-	float dy = 0.0f;
-
 	void handlingevent(Temps& temps);
-	//bool timeinit();
+	//bool timeinit();,
 };
-

@@ -1,6 +1,7 @@
 #include "Enemy.h"
+
 int Enemy::Pointsondeath() {
 	if (!Alive()){
-		return 00;
+		return 0;
 	}
 }

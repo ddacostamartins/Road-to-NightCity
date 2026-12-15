@@ -1,7 +1,6 @@
 #pragma once
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
-#include "Event.h"
 #include "temps.h"
 
 class Affichage
@@ -19,9 +18,6 @@ public:
 
 	const SDL_FRect depart{ 368.0f, 268.0f, 128.0f, 128.0f };
 	SDL_FRect Drone = depart;
-
-	const SDL_FRect carre = { 368.0f, 268.0f, 128.0f, 128.0f };
-	SDL_FRect Enemie[i] = {0.0f, 0.0f, 128.0f, 128.0f};
 
 	SDL_FRect sky = { 0.0f, 0.0f, largeurCouche, hauteurCouche };
 	SDL_FRect farB = { 0.0f, 0.0f, largeurCouche, hauteurCouche };
@@ -54,8 +50,8 @@ public:
 	SDL_Surface* spriteSheetDrone = IMG_Load("Drone.png");
 
 	SDL_Texture* chargerImage(SDL_Renderer* rendu, const char* nom);
-	bool deplacementaffichage(Event event, const Temps& temps);
-	bool deplacementParralaxe(Event event, const Temps& temps);
+	bool deplacementaffichage(Temps& temps);
+	bool deplacementParralaxe(Temps& temps);
 	bool affichage();
 	bool texture();
 	void init();

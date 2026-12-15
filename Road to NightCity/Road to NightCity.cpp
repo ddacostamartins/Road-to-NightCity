@@ -42,7 +42,8 @@ int main(int, char**)
 		dessinerCouche(affichage.imagemidB, affichage.midB);
 		dessinerCouche(affichage.imagerooftops, affichage.rooftops);
 
-		SDL_RenderTextureRotated(affichage.rendu, affichage.imageDrone, &affichage.Droneframesidle[event.frameActuelle], &affichage.Drone, 0.0, nullptr, event.retournementDrone);
+		SDL_RenderTexture(affichage.rendu, affichage.imageDrone, &affichage.Droneframesidle[event.frameActuelle], &affichage.Drone);
+		SDL_RenderTexture(affichage.rendu, affichage.Imageprojectile, &affichage.Projectileframes[0], &affichage.carre);
 		SDL_RenderPresent(affichage.rendu);
 	}
 

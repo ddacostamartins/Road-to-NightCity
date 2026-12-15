@@ -21,7 +21,7 @@ public:
 	SDL_FRect Drone = depart;
 
 	const SDL_FRect carre = { 368.0f, 268.0f, 128.0f, 128.0f };
-	SDL_FRect Enemie[i] = { 0.0f, 0.0f, 128.0f, 128.0f };
+	SDL_FRect Enemie[i] = {0.0f, 0.0f, 128.0f, 128.0f};
 
 	SDL_FRect sky = { 0.0f, 0.0f, largeurCouche, hauteurCouche };
 	SDL_FRect farB = { 0.0f, 0.0f, largeurCouche, hauteurCouche };
@@ -65,4 +65,5 @@ public:
 	SDL_Texture* imagemidB;
 	SDL_Texture* imagerooftops;
 	SDL_Texture* imageDrone;
+	SDL_Texture* Imageprojectile;
 };

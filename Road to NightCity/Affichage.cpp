@@ -1,3 +1,5 @@
+
+
 #include <SDL3_image/SDL_image.h>
 #include <string>
 #include <cmath>
@@ -90,6 +92,20 @@ bool Affichage::texture()
 	imageDrone = chargerImage(rendu, "Drone.png");
 	if (!imageDrone) {
 		SDL_Log("Erreur lors du chargement de l'image Drone : %s", SDL_GetError());
+		SDL_DestroyTexture(imagerooftops);
+		SDL_DestroyTexture(imagemidB);
+		SDL_DestroyTexture(imagefarB);
+		SDL_DestroyTexture(imagesky);
+		SDL_DestroyRenderer(rendu);
+		SDL_DestroyWindow(window);
+		SDL_Quit();
+		return false;
+	}
+
+	Imageprojectile = chargerImage(rendu, "Drone.png");
+	if (!Imageprojectile) {
+		SDL_Log("Erreur lors du chargement de l'image du projectile");
+		SDL_DestroyTexture(imageDrone);
 		SDL_DestroyTexture(imagerooftops);
 		SDL_DestroyTexture(imagemidB);
 		SDL_DestroyTexture(imagefarB);

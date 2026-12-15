@@ -16,10 +16,10 @@ void Event::handlingevent(Temps& temps) { // Reçoit le temps par référence
 			default:
 				break;
 			}
-			if (events.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
-				if (events.button.button == SDL_BUTTON_LEFT) {
-					player.Shoot();
-				}
+			//if (events.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
+				//if (events.button.button == SDL_BUTTON_LEFT) {
+					//player.Shoot();
+				//}
 		}
 	}
 

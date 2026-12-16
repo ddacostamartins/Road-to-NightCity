@@ -13,11 +13,6 @@ protected:
     float Height;
     float PositionX;
     float PositionY;
-
-	float projectileWide = 21.0f;
-	float projectileHeight = 3.0f;
-	float projectileX = 0;
-	float projectileY = 0;
 public:
     int GetLife() const;
     void SetLife(int value);
@@ -34,13 +29,11 @@ public:
     void SetPositionX(int value);
     void SetPositionY(int value);
 
-	Entity(std::string name, int life, int damage,int maxlife, float wide, float height, float positionx, float positiony) {}
+    Entity(std::string name, int life, int damage, int maxlife, float wide, float height, float positionx, float positiony);
     virtual ~Entity() = default;
-  
+
     bool Alive() const { return Life > 0; }
     virtual void TakeDamage(int amount);
-
-    const SDL_FRect projectile{ projectileX, projectileY, projectileWide, projectileHeight };
 };
 
 //Fonctions a rajouter : Shoot, Movement, 

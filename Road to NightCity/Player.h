@@ -11,7 +11,7 @@ class Player :
 	public Entity
 {
 public:
-	Player(int playerlife, int playerdamage = 1, int playermaxlife = 3, float playerwide = 128.0f, float playerheight = 128.0f, float positionx = 100.0f, float positiony = 150.0f);
+	Player(int playerlife, int playerdamage = 1, int playermaxlife = 3, float playerwide = 128.0f, float playerheight = 128.0f, float playerpositionx = 100.0f, float playerpositiony = 150.0f) : Entity("player", playerlife, playerdamage, playermaxlife, playerwide, playerheight, playerpositionx, playerpositiony) {};
 
 
 	float dx = 0.0f;
@@ -20,7 +20,7 @@ public:
 	float margeDrone = 100.0f;
 
 	int vitessePlayerProjectile = 300;
-	SDL_FRect playerprojectile = projectile;
+	Projectile playerprojectile;
 
 	void touchesdeplacement();
 	//void touchestire();

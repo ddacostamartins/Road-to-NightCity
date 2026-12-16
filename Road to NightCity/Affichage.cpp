@@ -7,6 +7,10 @@
 #include <iostream>
 #include "temps.h"
 
+Affichage::Affichage(Player& player, std::vector<Enemy*>& enemies) : player(player), enemies(enemies)
+{
+}
+
 void Affichage::init() {
 	affichage();
 	texture();
@@ -113,6 +117,19 @@ bool Affichage::texture()
 		SDL_DestroyWindow(window);
 		SDL_Quit();
 		return false;
+	}
+	return true;
+}
+
+bool Affichage::drawEntities() {
+	SDL_FRect temp(player.GetPositionX(), player.GetPositionY(), player.GetWide(), player.GetHeight());
+	SDL_RenderTexture(rendu, imageDrone, &Droneframesidle[0], &temp);
+
+	for (auto& enemy : enemies) {
+		if (enemy && enemy->Alive()) {
+			SDL_FRect enemyRect(enemy->GetPositionX(), enemy->GetPositionY(), enemy->GetWide(), enemy->GetHeight());
+			SDL_RenderTexture(rendu, imageDrone, &Droneframesidle[0], &enemyRect);
+		}
 	}
 	return true;
 }

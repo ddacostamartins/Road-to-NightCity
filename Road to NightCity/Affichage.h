@@ -5,13 +5,16 @@
 #include "Player.h"
 #include "LightDrone.h"
 
-//Player player(3, 1, 100, 150, 3);
-//LightDrone lightdrone(3, 1, 800, 200, 3);
+
 
 class Affichage
 {
 public:
-	Player* player;
+	Affichage(Player& player, std::vector<Enemy*>&enemies);
+
+	Player& player;
+	std::vector<Enemy*> enemies;
+
 	int largeur = 800;
 	int hauteur = 400;
 	float largeurCouche = 800.0f;
@@ -21,18 +24,6 @@ public:
 	float vitessefarB = 0.35f;
 	float vitessemid = 0.5f;
 	float vitesserooftops = 1.0f;
-	//Player
-	const SDL_FRect depart{ player.GetPositionX(), player.GetPositionY(), 128.0f, 128.0f };
-	SDL_FRect Drone = depart;
-	//LightDrone
-	const SDL_FRect Ennemy1{ lightdrone.GetPositionX(), lightdrone.GetPositionY(), 100.0f, 100.0f };
-	SDL_FRect LightDrone = Ennemy1;
-	//HeavyDrone
-	const SDL_FRect Ennemy2{ //mettre position via parser, , 150.0f, 150.0f };
-	SDL_FRect HeavyDrone = Ennemy2;
-	//Boss
-	//const SDL_FRect Boss{ //position du boss via parser, , 200.0f, 200.0f };
-	//SDL_FRect Navi = Boss;
 
 	SDL_FRect sky = { 0.0f, 0.0f, largeurCouche, hauteurCouche };
 	SDL_FRect farB = { 0.0f, 0.0f, largeurCouche, hauteurCouche };
@@ -70,6 +61,7 @@ public:
 	bool affichage();
 	bool texture();
 	void init();
+	bool drawEntities();
 
 	SDL_Texture* imagesky;
 	SDL_Texture* imagefarB;

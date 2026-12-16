@@ -10,15 +10,17 @@
 #include "temps.h"
 #include "Deplacement.h"
 #include "Entity.h"
+#include "Level.h"
 
 int main(int, char**)
 {
 	Event event;
 	Temps temps;
-	Player player;
+	Player player(3);
 	Level level;
-	Affichage affichage(&player);
-	//Entity entity;
+	level.loadLevel(0);
+	Affichage affichage(player, level.enemies);
+	
 	affichage.init();
 
 	auto dessinerCouche = [&](SDL_Texture* image, const SDL_FRect& rectangle) {

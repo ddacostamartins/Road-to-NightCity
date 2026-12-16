@@ -5,11 +5,12 @@
 #include "Enemy.h"
 #include <vector>
 
-class Level : public Enemy
+class Level
 {
 public:
-    std::vector<Enemy> enemies;
+    std::vector<Enemy*> enemies;
     int enemyCount = 0;
+    
+    bool loadLevel(int numero);
 };
 
-bool loadLevel(int numero, Level& level);

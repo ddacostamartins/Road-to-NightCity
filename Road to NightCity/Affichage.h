@@ -3,9 +3,9 @@
 #include <SDL3_image/SDL_image.h>
 #include "temps.h"
 #include "Player.h"
-
+#include "LightDrone.h"
 Player player(3, 1, 100, 150, 3);
-
+LightDrone lightDrone(3, 1, 800, 200, 3);
 class Affichage
 {
 public:
@@ -22,8 +22,8 @@ public:
 	const SDL_FRect depart{ player.GetPositionX(), player.GetPositionY(), 128.0f, 128.0f };
 	SDL_FRect Drone = depart;
 	//LightDrone
-	//const SDL_FRect Ennemy1{ //mettre truc pour parser, , 100.0f, 100.0f };
-	//SDL_FRect LightDrone = Ennemy1;
+	const SDL_FRect Ennemy1{ LightDrone.GetPositionX(), LightDrone.GetPositionY(), 100.0f, 100.0f };
+	SDL_FRect LightDrone = Ennemy1;
 	//HeavyDrone
 	//const SDL_FRect Ennemy2{ //mettre position via parser, , 150.0f, 150.0f };
 	//SDL_FRect HeavyDrone = Ennemy2;

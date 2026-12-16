@@ -92,7 +92,7 @@ void Entity::SetPositionY(int value)
 
 void Entity::TakeDamage(int amount)
 {
-    M_health -= amount;
-    if (M_health < 0)
-        M_health = 0;
+    Life -= amount;
+    if (Life < 0)
+        Life = 0;
 }

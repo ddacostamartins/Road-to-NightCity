@@ -15,9 +15,10 @@ int main(int, char**)
 {
 	Event event;
 	Temps temps;
-	Affichage affichage;
-	Entity entity;
 	Player player;
+	Level level;
+	Affichage affichage(&player);
+	//Entity entity;
 	affichage.init();
 
 	auto dessinerCouche = [&](SDL_Texture* image, const SDL_FRect& rectangle) {

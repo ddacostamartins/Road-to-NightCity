@@ -6,7 +6,7 @@
 #include "Affichage.h"
 #include "temps.h"
 #include "Deplacement.h"
-
+#include "Projectile.h"
 class Player :
 	public Entity
 {

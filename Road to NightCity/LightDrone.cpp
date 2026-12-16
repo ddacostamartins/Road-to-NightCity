@@ -19,7 +19,6 @@ void LightDrone::LightDroneMovement(Temps& temps, Affichage& affichage) {
 		affichage.LightDrone.y = std::clamp(affichage.LightDrone.y, 0.0f, static_cast<float>(affichage.hauteur) - affichage.LightDrone.h);
 	}
 }
+void LightDrone::LightDroneprojectile(Temps & temps, Affichage & affichage) {
 
-	inline void LightDrone::LightDroneprojectile(Temps & temps, Affichage & affichage) {
-
-	}
+}

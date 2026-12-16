@@ -5,17 +5,15 @@
 #include "Event.h"
 #include <SDL3/SDL_rect.h>
 #include <SDL3/SDL_scancode.h>
+#include "Projectile.h"
 class LightDrone :
     public Enemy
 {
 public:
-    LightDrone(int life, int damage, float positionx = 800, float positiony = 200, int maxlife = 3);
+    LightDrone(std::string LightDrone, int lightdronelife = 1, int lightdronedamage = 1, int lightdronemaxlife = 1, float lightdronewide = 100.0f, float lightdroneheight = 100.0f, float lightdronepositionx = 800, float lightdronepositiony = 200);
     float dx = -100.0f;
     float dy = 0.0f;
     float vitesseLightDrone = 60.0f;
-
-    int m_health = 1;
-    int attack = 1;
 
     int vitesseLightDroneProjectile = 300;
     SDL_FRect LightDroneprojectile = projectile;

@@ -11,7 +11,7 @@ class Player :
 	public Entity
 {
 public:
-	Player(int life, int damage, float positionx = 100, float positiony = 150, int maxlife = 3);
+	Player(int playerlife, int playerdamage = 1, int playermaxlife = 3, float playerwide = 128.0f, float playerheight = 128.0f, float positionx = 100.0f, float positiony = 150.0f);
 
 
 	float dx = 0.0f;

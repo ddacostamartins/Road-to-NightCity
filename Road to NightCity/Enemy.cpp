@@ -6,6 +6,16 @@ Enemy::Enemy(int enemylife, int enemydamage, int enemymaxlife, float enemywide, 
 
 }
 
+void Enemy::TakeDamage(int value)
+{
+	int attack = value;
+
+	if (attack < 0)
+		attack = 0;
+
+	SetLife(GetLife() - attack);
+}
+
 int Enemy::Pointsondeath() {
 	if (!Alive()){
 		return 0;

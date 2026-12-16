@@ -8,9 +8,12 @@
 #include "Deplacement.h"
 
 class Player :
-    public Entity
+	public Entity
 {
-public :
+public:
+	Player(int life, int damage, int positionx = 100, int positiony = 150, int maxlife = 3);
+
+
 	float dx = 0.0f;
 	float dy = 0.0f;
 	float vitesseDrone = 120.0f;

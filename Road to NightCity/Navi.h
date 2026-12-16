@@ -3,5 +3,7 @@
 class Navi :
     public Enemy
 {
+    int m_health = 4;
+    int attack = 2;
 };
 

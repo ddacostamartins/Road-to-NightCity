@@ -90,6 +90,15 @@ void Entity::SetPositionY(int value)
     PositionY = static_cast<float>(value);
 }
 
+float Entity::GetWide() const 
+{
+    return Wide;
+}
+float Entity::GetHeight() const {
+    return Height;
+}
+
+
 void Entity::TakeDamage(int amount)
 {
     Life -= amount;

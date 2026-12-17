@@ -8,7 +8,7 @@
 // =========================
 // CHARGEMENT D'UN NIVEAU TXT
 // =========================
-bool loadLevel(int numero, Level& level) {
+bool Level::loadLevel(int numero) {
 
     // Nom du fichier : Level1.txt, Level2.txt, etc.
     std::string filename =
@@ -65,7 +65,7 @@ bool loadLevel(int numero, Level& level) {
                 return false;
             }
 
-            if (level.enemyCount >= level.enemies.size()) {
+            if (enemyCount >= enemies.size()) {
                 std::cout << "Trop d'ennemis !\n";
                 return false;
             }
@@ -84,8 +84,8 @@ bool loadLevel(int numero, Level& level) {
             enemy.SetPositionX(x);
             enemy.SetPositionY(y);
 
-            level.enemies[level.enemyCount] = enemy;
-            level.enemyCount++;
+            enemies[enemyCount] = &enemy;
+            enemyCount++;
         }
     }
     return true;

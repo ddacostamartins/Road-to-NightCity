@@ -29,6 +29,9 @@ public:
     void SetPositionX(int value);
     void SetPositionY(int value);
 
+    float GetWide() const;
+    float GetHeight() const;
+
     Entity(std::string name, int life, int damage, int maxlife, float wide, float height, float positionx, float positiony);
     virtual ~Entity() = default;
 

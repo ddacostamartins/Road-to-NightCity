@@ -8,7 +8,7 @@ class Boss :
     public Enemy
 {
 public :
-    Boss(int Bosslife = 20, int Bossdamage = 3, int Bossmaxlife = 20, float Bosswide = 200.0f, float Bossheihgt = 200.0f, float Bosspositionx = 800.0f, float Bosspositiony = 200.0f);
+    Boss(int Bosslife = 20, int Bossdamage = 3, int Bossmaxlife = 20, float Bosswide = 200.0f, float Bossheight = 200.0f, float Bosspositionx = 800.0f, float Bosspositiony = 200.0f);
     void Bossprojectile(Temps& temps, Affichage& affichage);
     void Phase2();
 };

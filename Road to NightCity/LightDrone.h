@@ -10,7 +10,7 @@ class Affichage; // Déclaration anticipée pour éviter l'inclusion circulaire
 class LightDrone : public Enemy
 {
 public:
-	LightDrone(int lightdronelife, int lightdronedamage = 1, int lightdronemaxlife = 3, float lightdronewide = 128.0f, float lightdroneheihgt = 128.0f, float lightdronepositionx = 800.0f, float lightdronepositiony = 200.0f);
+	LightDrone(int lightdronelife, int lightdronedamage = 1, int lightdronemaxlife = 3, float lightdronewide = 128.0f, float lightdroneheight = 128.0f, float lightdronepositionx = 800.0f, float lightdronepositiony = 200.0f);
 
 	float dx = -100.0f;
 	float dy = 0.0f;
@@ -22,4 +22,5 @@ public:
 
 	void LightDroneMovement(Temps& temps, Affichage& affichage);
 	void LightDroneprojectile(Temps& temps, Affichage& affichage);
+	int Timetoshoot(int startingcount);
 };

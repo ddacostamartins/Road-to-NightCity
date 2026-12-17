@@ -24,7 +24,7 @@ bool Affichage::affichage()
 	}
 
 	return true;
-}alignas 
+}
 
 SDL_Texture* Affichage::chargerImage(SDL_Renderer* rendu, const char* nom)
 {

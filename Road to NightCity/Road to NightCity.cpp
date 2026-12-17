@@ -12,7 +12,11 @@
 #include "Entity.h"
 #include "Projectile.h"
 #include "Level.h"
-
+#include "LightDrone.h"
+#include "HeavyDrone.h"
+#include "Navi.h"
+#include "Boss.h"
+#include <vector>
 int main(int, char**)
 {
 	Event event;
@@ -29,6 +33,8 @@ int main(int, char**)
 			SDL_FRect copie = rectangle;
 			copie.x += decalage * rectangle.w;
 			SDL_RenderTexture(affichage.rendu, image, nullptr, &copie);
+		
+			
 		}
 		};
 
@@ -49,7 +55,46 @@ int main(int, char**)
 		dessinerCouche(affichage.imagerooftops, affichage.rooftops);
 
 		SDL_RenderTexture(affichage.rendu, affichage.imageDrone, &affichage.Droneframesidle[event.frameActuelle], &affichage.Drone);
-		//SDL_RenderTexture(affichage.rendu, affichage.Imageprojectile, &affichage.Projectileframes[0], &entity.projectile);
+		
+		SDL_RenderTexture(affichage.rendu, affichage.imageLightDrone, nullptr, &affichage.rectLightDrone);
+
+		SDL_RenderTexture(affichage.rendu, affichage.imageHeavyDrone, nullptr, &affichage.rectHeavyDrone);
+
+		SDL_RenderTexture(affichage.rendu, affichage.imageNavi, nullptr, &affichage.rectNavi);
+
+		SDL_RenderTexture(affichage.rendu, affichage.imageBoss, nullptr, &affichage.rectBoss);
+
+
+		for (Enemy* enemy : level.enemies) {
+			if (LightDrone* ld = dynamic_cast<LightDrone*>(enemy)) {
+				ld->LightDroneprojectile(temps, affichage);
+				for (Projectile* p : ld->lightdroneprojectiles) {
+					SDL_FRect rectProj{ p->projectileX, p->projectileY, 16.0f, 16.0f };
+					SDL_RenderTexture(affichage.rendu, affichage.imageprojectile, &affichage.Projectileframes[0], &rectProj);
+				}
+			}
+			else if (HeavyDrone* hd = dynamic_cast<HeavyDrone*>(enemy)) {
+				hd->HeavyDroneprojectile(temps, affichage);
+				for (Projectile* p : hd->heavydroneprojectiles) {
+					SDL_FRect rectProj{ p->projectileX, p->projectileY, 16.0f, 16.0f };
+					SDL_RenderTexture(affichage.rendu, affichage.imageprojectile, &affichage.Projectileframes[0], &rectProj);
+				}
+			}
+			else if (Navi* n = dynamic_cast<Navi*>(enemy)) {
+				n->Naviprojectile(temps, affichage);
+				for (Projectile* p : n->naviprojectiles) {
+					SDL_FRect rectProj{ p->projectileX, p->projectileY, 16.0f, 16.0f };
+					SDL_RenderTexture(affichage.rendu, affichage.imageprojectile, &affichage.Projectileframes[0], &rectProj);
+				}
+			}
+			else if (Boss* b = dynamic_cast<Boss*>(enemy)) {
+				b->Bossprojectile(temps, affichage);
+				for (Projectile* p : b->bossprojectiles) {
+					SDL_FRect rectProj{ p->projectileX, p->projectileY, 16.0f, 16.0f };
+					SDL_RenderTexture(affichage.rendu, affichage.imageprojectile, &affichage.Projectileframes[0], &rectProj);
+				}
+			}
+		}
 		SDL_RenderPresent(affichage.rendu);
 	}
 
@@ -59,7 +104,7 @@ int main(int, char**)
 	SDL_DestroyTexture(affichage.imagemidB);
 	SDL_DestroyTexture(affichage.imagerooftops);
 	SDL_DestroyTexture(affichage.imageDrone);
-	SDL_DestroyTexture(affichage.Imageprojectile); // <-- Ajouté ici
+	SDL_DestroyTexture(affichage.imageprojectile); // <-- Ajouté ici
 	SDL_DestroyRenderer(affichage.rendu);
 	SDL_DestroyWindow(affichage.window);
 	SDL_Quit();

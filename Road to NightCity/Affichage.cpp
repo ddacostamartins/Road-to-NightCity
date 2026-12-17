@@ -99,10 +99,61 @@ bool Affichage::texture()
 		return false;
 	}
 
-	Imageprojectile = chargerImage(rendu, "Drone.png");
-	if (!Imageprojectile) {
+	imageLightDrone = chargerImage(rendu, "LightDrone.png");
+	if (!imageLightDrone) {
+		SDL_Log("Erreur lors du chargement de l'image LightDrone : %s", SDL_GetError());
+		SDL_DestroyTexture(imagerooftops);
+		SDL_DestroyTexture(imagemidB);
+		SDL_DestroyTexture(imagefarB);
+		SDL_DestroyTexture(imagesky);
+		SDL_DestroyRenderer(rendu);
+		SDL_DestroyWindow(window);
+		SDL_Quit();
+		return false;
+	}
+
+	imageHeavyDrone = chargerImage(rendu, "HeavyDrone.png");
+	if (!imageHeavyDrone) {
+		SDL_Log("Erreur lors du chargement de l'image HeavyDrone : %s", SDL_GetError());
+		SDL_DestroyTexture(imagerooftops);
+		SDL_DestroyTexture(imagemidB);
+		SDL_DestroyTexture(imagefarB);
+		SDL_DestroyTexture(imagesky);
+		SDL_DestroyRenderer(rendu);
+		SDL_DestroyWindow(window);
+		SDL_Quit();
+		return false;
+	}
+
+	imageNavi = chargerImage(rendu, "Navi.png");
+	if (!imageNavi) {
+		SDL_Log("Erreur lors du chargement de l'image Navi : %s", SDL_GetError());
+		SDL_DestroyTexture(imagerooftops);
+		SDL_DestroyTexture(imagemidB);
+		SDL_DestroyTexture(imagefarB);
+		SDL_DestroyTexture(imagesky);
+		SDL_DestroyRenderer(rendu);
+		SDL_DestroyWindow(window);
+		SDL_Quit();
+		return false;
+	}
+
+	imageBoss = chargerImage(rendu, "Boss.png");
+	if (!imageBoss) {
+		SDL_Log("Erreur lors du chargement de l'image Boss : %s", SDL_GetError());
+		SDL_DestroyTexture(imagerooftops);
+		SDL_DestroyTexture(imagemidB);
+		SDL_DestroyTexture(imagefarB);
+		SDL_DestroyTexture(imagesky);
+		SDL_DestroyRenderer(rendu);
+		SDL_DestroyWindow(window);
+		SDL_Quit();
+		return false;
+	}
+
+	imageprojectile = chargerImage(rendu, "Drone.png");
+	if (!imageprojectile) {
 		SDL_Log("Erreur lors du chargement de l'image du projectile");
-		SDL_DestroyTexture(imageDrone);
 		SDL_DestroyTexture(imagerooftops);
 		SDL_DestroyTexture(imagemidB);
 		SDL_DestroyTexture(imagefarB);
@@ -113,7 +164,7 @@ bool Affichage::texture()
 		return false;
 	}
 	return true;
-}
+}	
 
 bool Affichage::drawEntities() {
 	SDL_FRect temp{ player.GetPositionX(), player.GetPositionY(), player.GetWide(), player.GetHeight() };

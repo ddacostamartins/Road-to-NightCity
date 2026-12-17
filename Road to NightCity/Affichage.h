@@ -39,8 +39,10 @@ public:
 	SDL_FRect rectLightDrone = Ennemy1;
 	SDL_FRect Ennemy2{ 0.0f, 0.0f, 150.0f, 150.0f };
 	SDL_FRect rectHeavyDrone = Ennemy2;
-	SDL_FRect Boss{ 0.0f, 0.0f, 200.0f, 200.0f };
-	SDL_FRect Navi = Boss;
+	SDL_FRect Ennemy3{ 0.0f, 0.0f, 200.0f, 200.0f };
+	SDL_FRect rectNavi = Ennemy3;
+	SDL_FRect Ennemy4{ 0.0f, 0.0f, 250.0f, 250.0f };
+	SDL_FRect rectBoss = Ennemy4;
 
 	SDL_FRect Droneframesidle[11] = {
 		{ 0.0f, 390.0f, 98.0f, 90.0f }, { 98.0f, 390.0f, 98.0f, 90.0f },
@@ -83,5 +85,9 @@ public:
 	SDL_Texture* imagemidB = nullptr;
 	SDL_Texture* imagerooftops = nullptr;
 	SDL_Texture* imageDrone = nullptr;
-	SDL_Texture* Imageprojectile = nullptr;
+	SDL_Texture* imageprojectile = nullptr;
+	SDL_Texture* imageLightDrone = nullptr;
+	SDL_Texture* imageHeavyDrone = nullptr;
+	SDL_Texture* imageNavi = nullptr;
+	SDL_Texture* imageBoss = nullptr;
 };

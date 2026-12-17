@@ -9,7 +9,7 @@
 class Event
 {
 public:
-	SDL_FlipMode retournementDrone;
+	SDL_FlipMode retournementDrone = SDL_FLIP_NONE;
 	bool actif = true;
 
 	int frameActuelle = 0;

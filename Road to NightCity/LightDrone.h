@@ -4,7 +4,7 @@
 #include "Event.h"
 #include <SDL3/SDL_rect.h>
 #include <SDL3/SDL_scancode.h>
-
+#include <vector>
 class Affichage; // Déclaration anticipée pour éviter l'inclusion circulaire
 
 class LightDrone : public Enemy
@@ -16,7 +16,7 @@ public:
 	float dy = 0.0f;
 	float vitesseLightDrone = 60.0f;
 
-
+	std::vector<Projectile*> lightdroneprojectiles;
 
 	int vitesseLightDroneProjectile = 300;
 

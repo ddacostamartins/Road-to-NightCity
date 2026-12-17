@@ -1,5 +1,3 @@
-
-
 #include <SDL3_image/SDL_image.h>
 #include <string>
 #include <cmath>
@@ -26,7 +24,7 @@ bool Affichage::affichage()
 	}
 
 	return true;
-}
+}alignas 
 
 SDL_Texture* Affichage::chargerImage(SDL_Renderer* rendu, const char* nom)
 {

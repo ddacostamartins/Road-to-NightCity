@@ -11,16 +11,16 @@
 #include "Deplacement.h"
 #include "Entity.h"
 #include "Projectile.h"
+#include "Level.h"
 
 int main(int, char**)
 {
 	Event event;
 	Temps temps;
 	Player player(0, 1, 3, 128.0f, 128.0f, 100.0f, 150.0f);
-	LightDrone lightDrone(0, 1, 3, 128.0f, 128.0f, 800.0f, 200.0f);
-	HeavyDrone heavyDrone(0, 2, 5, 150.0f, 150.0f, 800.0f, 200.0f);
-	Boss boss(0, 3, 10, 200.0f, 200.0f, 800.0f, 200.0f);
-	Affichage affichage(player, lightDrone, heavyDrone, boss);
+	Level level;
+	level.loadLevel(1);
+	Affichage affichage(player, level.enemies);
 	Projectile projectile;
 	affichage.init();
 

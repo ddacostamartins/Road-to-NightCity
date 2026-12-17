@@ -1,15 +1,13 @@
 #pragma once
-
 #include <string>
-
-#include "Enemy.h"
 #include <vector>
+#include "Enemy.h"
 
-class Level : public Enemy
+class Level
 {
 public:
-    std::vector<Enemy> enemies;
+    std::vector<Enemy*> enemies;
     int enemyCount = 0;
 
-    bool loadLevel(int numero, Level& level);
+    bool loadLevel(int numero);
 };

@@ -6,8 +6,8 @@
 #include <SDL3/SDL_rect.h>
 #include <SDL3/SDL_scancode.h>
 #include "Projectile.h"
-class Navi :
-    public Enemy
+
+class Navi : public Enemy
 {
 public:
     Navi(std::string Navi, int navilife = 4, int navidamage = 2, int navimaxlife = 4, float naviwide = 100.0f, float naviheight = 100.0f, float navipositionx = 800, float navipositiony = 200);
@@ -16,7 +16,7 @@ public:
     float vitesseNavi = 20.0f;
 
     int vitesseNaviProjectile = 300;
-    SDL_FRect Naviprojectile = projectile;
+    SDL_FRect naviprojectileRect{ 0.0f, 0.0f, 16.0f, 16.0f };
 
     void NaviMovement(Temps& temps, Affichage& affichage);
     void Naviprojectile(Temps& temps, Affichage& affichage);

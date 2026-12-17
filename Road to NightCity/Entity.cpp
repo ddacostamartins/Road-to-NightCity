@@ -64,12 +64,12 @@ void Entity::SetName(const std::string& value)
     Name = value;
 }
 
-int Entity::GetPositionX() const
+float Entity::GetPositionX() const
 {
     return PositionX;
 }
 
-int Entity::GetPositionY() const
+float Entity::GetPositionY() const
 {
     return PositionY;
 }
@@ -79,7 +79,7 @@ void Entity::SetPositionX(int value)
     if (value < 0)
         value = 0;
 
-    PositionX = value;
+    PositionX = static_cast<float>(value);
 }
 
 void Entity::SetPositionY(int value)
@@ -87,7 +87,7 @@ void Entity::SetPositionY(int value)
     if (value < 0)
         value = 0;
 
-    PositionY = value;
+    PositionY = static_cast<float>(value);
 }
 
 void Entity::TakeDamage(int amount)

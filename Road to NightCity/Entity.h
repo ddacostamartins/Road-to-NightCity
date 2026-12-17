@@ -23,8 +23,8 @@ public:
     std::string GetName() const;
     void SetName(const std::string& value);
 
-    int GetPositionX() const;
-    int GetPositionY() const;
+    float GetPositionX() const;
+    float GetPositionY() const;
 
     void SetPositionX(int value);
     void SetPositionY(int value);

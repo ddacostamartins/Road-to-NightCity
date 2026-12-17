@@ -10,14 +10,18 @@
 #include "temps.h"
 #include "Deplacement.h"
 #include "Entity.h"
+#include "Projectile.h"
 
 int main(int, char**)
 {
 	Event event;
 	Temps temps;
-	Affichage affichage;
-	Entity entity;
-	Player player;
+	Player player(0, 1, 3, 128.0f, 128.0f, 100.0f, 150.0f);
+	LightDrone lightDrone(0, 1, 3, 128.0f, 128.0f, 800.0f, 200.0f);
+	HeavyDrone heavyDrone(0, 2, 5, 150.0f, 150.0f, 800.0f, 200.0f);
+	Boss boss(0, 3, 10, 200.0f, 200.0f, 800.0f, 200.0f);
+	Affichage affichage(player, lightDrone, heavyDrone, boss);
+	Projectile projectile;
 	affichage.init();
 
 	auto dessinerCouche = [&](SDL_Texture* image, const SDL_FRect& rectangle) {
@@ -31,12 +35,12 @@ int main(int, char**)
 	while (event.actif) {
 		temps.update();
 		player.touchesdeplacement();
-		//player.touchestire();
 		event.handlingevent(temps);
 		affichage.deplacementaffichage(temps);
 		player.deplacerDrone(temps, affichage);
 
-		SDL_SetRenderDrawColor(affichage.rendu, 0, 0, 0, 0);
+		// Fond noir opaque (alpha à 255 au lieu de 0)
+		SDL_SetRenderDrawColor(affichage.rendu, 0, 0, 0, 255);
 		SDL_RenderClear(affichage.rendu);
 
 		dessinerCouche(affichage.imagesky, affichage.sky);
@@ -45,16 +49,17 @@ int main(int, char**)
 		dessinerCouche(affichage.imagerooftops, affichage.rooftops);
 
 		SDL_RenderTexture(affichage.rendu, affichage.imageDrone, &affichage.Droneframesidle[event.frameActuelle], &affichage.Drone);
-		SDL_RenderTexture(affichage.rendu, affichage.Imageprojectile, &affichage.Projectileframes[0], &entity.projectile);
+		//SDL_RenderTexture(affichage.rendu, affichage.Imageprojectile, &affichage.Projectileframes[0], &entity.projectile);
 		SDL_RenderPresent(affichage.rendu);
 	}
 
-	// Nettoyage final
+	// Nettoyage final (avec l'ajout de la texture du projectile)
 	SDL_DestroyTexture(affichage.imagesky);
 	SDL_DestroyTexture(affichage.imagefarB);
 	SDL_DestroyTexture(affichage.imagemidB);
 	SDL_DestroyTexture(affichage.imagerooftops);
 	SDL_DestroyTexture(affichage.imageDrone);
+	SDL_DestroyTexture(affichage.Imageprojectile); // <-- Ajouté ici
 	SDL_DestroyRenderer(affichage.rendu);
 	SDL_DestroyWindow(affichage.window);
 	SDL_Quit();

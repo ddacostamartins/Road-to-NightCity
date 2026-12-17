@@ -88,4 +88,5 @@ bool loadLevel(int numero, Level& level) {
             level.enemyCount++;
         }
     }
+    return true;
 }

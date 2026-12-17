@@ -18,6 +18,7 @@ void Enemy::TakeDamage(int value)
 
 int Enemy::Pointsondeath() {
 	if (!Alive()){
-		return 0;
+		return 10;
 	}
+	return 0;
 }

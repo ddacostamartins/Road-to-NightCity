@@ -3,6 +3,11 @@
 #include <algorithm>
 #include <iostream>
 
+Navi::Navi(int navilife, int navidamage, int navimaxlife, float naviwide, float naviheight, float navipositionx, float navipositiony)
+	: Enemy( navilife, navidamage, navimaxlife, naviwide, naviheight, navipositionx, navipositiony)
+{
+}
+
 void Navi::NaviMovement(Temps& temps, Affichage& affichage) {
 	if (dx != 0.0f) {
 		affichage.Navi.x -= 100 * vitesseNavi * temps.deltaTemps;

@@ -102,4 +102,7 @@
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="Texte.txt" />
+  </ItemGroup>
 </Project>

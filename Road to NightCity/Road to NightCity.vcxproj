@@ -177,6 +177,9 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
     <ClInclude Include="Road to NightCity.h" />
     <ClInclude Include="temps.h" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="Texte.txt" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

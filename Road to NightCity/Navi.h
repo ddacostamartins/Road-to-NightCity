@@ -10,7 +10,7 @@
 class Navi : public Enemy
 {
 public:
-    Navi(std::string Navi, int navilife = 4, int navidamage = 2, int navimaxlife = 4, float naviwide = 100.0f, float naviheight = 100.0f, float navipositionx = 800, float navipositiony = 200);
+    Navi(int navilife = 4, int navidamage = 2, int navimaxlife = 4, float naviwide = 100.0f, float naviheight = 100.0f, float navipositionx = 800, float navipositiony = 200);
     float dx = -100.0f;
     float dy = 0.0f;
     float vitesseNavi = 20.0f;

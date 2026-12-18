@@ -14,7 +14,7 @@ public:
 
 	float dx = -100.0f;
 	float dy = 0.0f;
-	float vitesseLightDrone = 60.0f;
+	float vitesseLightDrone = 6.0f;
 
 	std::vector<Projectile*> lightdroneprojectiles;
 

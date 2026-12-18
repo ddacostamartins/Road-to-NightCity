@@ -9,6 +9,19 @@
 #include <string>
 
 bool Level::loadLevel(int numero) {
+    // Protection : si ce niveau est deja charge, on ne le recharge pas
+    static int dernierNiveauCharge = -1;
+    if (dernierNiveauCharge == numero) {
+        return true;
+    }
+
+    // Nettoyage des anciens ennemis si on change de niveau
+    for (Enemy* e : enemies) {
+        delete e;
+    }
+    enemies.clear();
+    enemyCount = 0;
+
     std::string filename = "Level" + std::to_string(numero) + ".txt";
     std::cout << "Chargement du fichier : " << filename << '\n';
 
@@ -37,7 +50,9 @@ bool Level::loadLevel(int numero) {
 
         std::istringstream stream(line);
         std::string keyword;
-        stream >> keyword;
+        if (!(stream >> keyword)) {
+            continue;
+        }
 
         if (keyword == "ENEMY") {
             std::string enemyType;
@@ -53,17 +68,17 @@ bool Level::loadLevel(int numero) {
             Enemy* enemy = nullptr;
 
             // Creation avec les stats par defaut de chaque classe
-            if (enemyType == "LIGHT_DRONE") {
-                enemy = new LightDrone(3); // Remplace 3 par la vie de LightDrone
+            if (enemyType == "LIGHTDRONE") {
+                enemy = new LightDrone(3);
             }
-            else if (enemyType == "HEAVY_DRONE") {
-                enemy = new HeavyDrone(5); // 5 = heavydronemaxlife vu dans ta capture
+            else if (enemyType == "HEAVYDRONE") {
+                enemy = new HeavyDrone(5);
             }
             else if (enemyType == "NAVI") {
-                enemy = new Navi(4);      // Remplace 5 par la vie de Navi
+                enemy = new Navi(4);
             }
             else if (enemyType == "BOSS") {
-                enemy = new Boss(20);      // Remplace 20 par la vie du Boss
+                enemy = new Boss(20);
             }
             else {
                 std::cout << "ERREUR ligne " << lineNumber << " : type d'ennemi inconnu (" << enemyType << ").\n";
@@ -80,6 +95,9 @@ bool Level::loadLevel(int numero) {
             std::cout << "Ennemi cree [" << enemyType << "] | Pos(" << posX << ", " << posY << ")\n";
         }
     }
+
+    file.close();
+    dernierNiveauCharge = numero; // Marque ce niveau comme deja charge
 
     std::cout << "Chargement termine. Total ennemis : " << enemyCount << '\n';
     return true;

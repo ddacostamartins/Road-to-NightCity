@@ -11,6 +11,9 @@ class Boss :
 public :
     Boss(int Bosslife = 20, int Bossdamage = 3, int Bossmaxlife = 20, float Bosswide = 200.0f, float Bossheight = 200.0f, float Bosspositionx = 800.0f, float Bosspositiony = 200.0f);
     std::vector<Projectile*> bossprojectiles;
+    float dx = -100.0f;
+    float dy = 0.0f;
+    float vitesseLightDrone = 60.0f;
     void Bossprojectile(Temps& temps, Affichage& affichage);
     void Phase2();
     int Timetoshoot(int startingcount);

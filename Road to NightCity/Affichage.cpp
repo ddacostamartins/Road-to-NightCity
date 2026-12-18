@@ -4,6 +4,10 @@
 #include "Affichage.h"
 #include <iostream>
 #include "temps.h"
+#include "LightDrone.h"
+#include "HeavyDrone.h"
+#include "Navi.h"
+#include "Boss.h"
 
 void Affichage::init() {
 	affichage();
@@ -151,7 +155,7 @@ bool Affichage::texture()
 		return false;
 	}
 
-	imageprojectile = chargerImage(rendu, "Drone.png");
+	imageprojectile = chargerImage(rendu, "ImageDroneProjectile.png");
 	if (!imageprojectile) {
 		SDL_Log("Erreur lors du chargement de l'image du projectile");
 		SDL_DestroyTexture(imagerooftops);
@@ -167,13 +171,36 @@ bool Affichage::texture()
 }	
 
 bool Affichage::drawEntities() {
-	SDL_FRect temp{ player.GetPositionX(), player.GetPositionY(), player.GetWide(), player.GetHeight() };
-	SDL_RenderTexture(rendu, imageDrone, &Droneframesidle[0], &temp);
+	// 1. Dessine le joueur a sa vraie position
+	SDL_FRect playerRect{
+		static_cast<float>(player.GetPositionX()),
+		static_cast<float>(player.GetPositionY()),
+		player.GetWide(),
+		player.GetHeight()
+	};
+	if (imageDrone) {
+		SDL_RenderTexture(rendu, imageDrone, &Droneframesidle[0], &playerRect);
+	}
 
+	// 2. Dessine chaque ennemi avec SA propre image
 	for (auto& enemy : enemies) {
-		if (enemy && enemy->Alive()) {
-			SDL_FRect enemyRect{ enemy->GetPositionX(), enemy->GetPositionY(), enemy->GetWide(), enemy->GetHeight() };
-			SDL_RenderTexture(rendu, imageDrone, &Droneframesidle[0], &enemyRect);
+		if (!enemy || !enemy->Alive()) continue;
+
+		SDL_FRect enemyRect{
+			static_cast<float>(enemy->GetPositionX()),
+			static_cast<float>(enemy->GetPositionY()),
+			enemy->GetWide(),
+			enemy->GetHeight()
+		};
+
+		SDL_Texture* tex = nullptr;
+		if (dynamic_cast<LightDrone*>(enemy))      tex = imageLightDrone;
+		else if (dynamic_cast<HeavyDrone*>(enemy)) tex = imageHeavyDrone;
+		else if (dynamic_cast<Navi*>(enemy))       tex = imageNavi;
+		else if (dynamic_cast<Boss*>(enemy))       tex = imageBoss;
+
+		if (tex) {
+			SDL_RenderTexture(rendu, tex, nullptr, &enemyRect);
 		}
 	}
 	return true;

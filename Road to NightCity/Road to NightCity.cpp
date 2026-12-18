@@ -24,6 +24,25 @@ bool verifierCollision(const SDL_FRect& a, const SDL_FRect& b) {
 		a.y + a.h > b.y);
 }
 
+void deplacerEnnemisVersGauche(std::vector<Enemy*>& enemies, float vitesse, float deltaTime) {
+	for (int i = 0; i < static_cast<int>(enemies.size()); ) {
+		Enemy* enemy = enemies[i];
+
+		// Deplace l'ennemi vers la gauche
+		float nouvelleX = static_cast<float>(enemy->GetPositionX()) - vitesse * deltaTime;
+		enemy->SetPositionX(static_cast<int>(nouvelleX));
+
+		// Optionnel : si l'ennemi sort completement a gauche de l'ecran, on le supprime
+		if (nouvelleX + enemy->GetWide() < 0.0f) {
+			delete enemy;
+			enemies.erase(enemies.begin() + i);
+		}
+		else {
+			i++;
+		}
+	}
+}
+
 int main(int, char**)
 {
 	Event event;
@@ -40,11 +59,12 @@ int main(int, char**)
 			SDL_FRect copie = rectangle;
 			copie.x += decalage * rectangle.w;
 			SDL_RenderTexture(affichage.rendu, image, nullptr, &copie);
-		
-			
-		}
-		};
 
+
+		}
+	};
+
+	
 	int score = 0;
 
 	while (event.actif) {
@@ -53,6 +73,7 @@ int main(int, char**)
 		event.handlingevent(temps);
 		affichage.deplacementaffichage(temps);
 		player.deplacerDrone(temps, affichage);
+		deplacerEnnemisVersGauche(level.enemies, 100.0f, temps.deltaTemps);
 
 		// Fond noir opaque (alpha à 255 au lieu de 0)
 		SDL_SetRenderDrawColor(affichage.rendu, 0, 0, 0, 255);

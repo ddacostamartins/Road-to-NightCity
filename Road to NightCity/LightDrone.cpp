@@ -27,6 +27,11 @@ int LightDrone::Timetoshoot(int startingcount) {
 }
 
 std::vector<Projectile*> lightdroneprojectiles;
+
+
+
+
+
 void LightDrone::LightDroneprojectile(Temps& temps, Affichage& affichage) {
 
     if (Timetoshoot(5) == 1) {
@@ -51,8 +56,6 @@ void LightDrone::LightDroneprojectile(Temps& temps, Affichage& affichage) {
         }
     }
 }
-void LightDrone::GetHit(Affichage& affichage) {
- 
-}
+
 //Use Timetoshoot(5) to shoot every 5 second
 

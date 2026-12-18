@@ -45,6 +45,8 @@ int main(int, char**)
 		}
 		};
 
+	int score = 0;
+
 	while (event.actif) {
 		temps.update();
 		player.touchesdeplacement();
@@ -141,10 +143,26 @@ int main(int, char**)
 					aTouche = true;
 
 					if (enemy->GetLife() <= 0) {
+						// Donne des points selon le type d'ennemi
+						if (dynamic_cast<LightDrone*>(enemy)) {
+							score += 100;
+						}
+						else if (dynamic_cast<Navi*>(enemy)) {
+							score += 200;
+						}
+						else if (dynamic_cast<HeavyDrone*>(enemy)) {
+							score += 300;
+						}
+						else if (dynamic_cast<Boss*>(enemy)) {
+							score += 1000;
+						}
+
+						std::cout << "Ennemi detruit ! Score : " << score << '\n';
+
+						// Fait disparaitre l'ennemi
 						delete enemy;
 						level.enemies.erase(level.enemies.begin() + j);
 					}
-					break;
 				}
 				else {
 					j++;
@@ -159,6 +177,15 @@ int main(int, char**)
 				i++;
 			}
 		}
+		std::string texteScore = "Score : " + std::to_string(score);
+
+		// Calcule la position en haut a droite (en SDL3, chaque caractere fait ~8px de large)
+		float posXScore = static_cast<float>(affichage.largeur) - (texteScore.length() * 8.0f) - 20.0f;
+		float posYScore = 20.0f;
+
+		// Texte en blanc opaque
+		SDL_SetRenderDrawColor(affichage.rendu, 255, 255, 255, 255);
+		SDL_RenderDebugText(affichage.rendu, posXScore, posYScore, texteScore.c_str());
 		SDL_RenderPresent(affichage.rendu);
 	}
 

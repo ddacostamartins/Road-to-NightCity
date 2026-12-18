@@ -49,7 +49,3 @@ void Boss::Bossprojectile(Temps& temps, Affichage& affichage) {
         }
     }
 }
-void Boss::Phase2()
-{
-	
-}

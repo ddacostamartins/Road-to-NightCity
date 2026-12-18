@@ -137,11 +137,22 @@ int main(int, char**)
 				}
 			}
 			else if (Boss* b = dynamic_cast<Boss*>(enemy)) {
+				//Phase 2
+				if (b->GetLife() <= 10) {
+					gererProjectilesEnnemis(b->bossprojectiles, b->GetDamage()*2);
+					b->Bossprojectile(temps, affichage);
+					for (Projectile* p : b->bossprojectiles) {
+						SDL_FRect rectProj{ p->projectileX, p->projectileY, 32.0f, 32.0f };
+						SDL_RenderTexture(affichage.rendu, affichage.imageprojectile, &affichage.Projectileframes[0], &rectProj);
+					}
+				}
+				else{
 				gererProjectilesEnnemis(b->bossprojectiles, b->GetDamage());
 				b->Bossprojectile(temps, affichage);
 				for (Projectile* p : b->bossprojectiles) {
 					SDL_FRect rectProj{ p->projectileX, p->projectileY, 16.0f, 16.0f };
 					SDL_RenderTexture(affichage.rendu, affichage.imageprojectile, &affichage.Projectileframes[0], &rectProj);
+				}
 				}
 			}
 		}

@@ -3,6 +3,10 @@
 #include <SDL3/SDL_scancode.h>
 #include <algorithm>
 #include <iostream>
+#include <cmath>     // Nécessaire pour std::abs
+#include <chrono>
+#include <thread>
+#include "Projectile.h"
 
 Player::Player(int playerlife, int playerdamage, int playermaxlife, float playerwide, float playerheight, float playerpositionx, float playerpositiony)
 	: Entity("Player", playerlife, playerdamage, playermaxlife, playerwide, playerheight, playerpositionx, playerpositiony)
@@ -24,9 +28,40 @@ void Player::deplacerDrone(Temps& temps, Affichage& affichage) {
 	}
 }
 
-void Player::deplacerPlayerprojectile(Temps& temps, Affichage& affichage, Projectile& projectile) {
-	if (dx != 0.0f) {
-		//projectile.projectile.x -= dx * vitessePlayerProjectile * temps.deltaTemps;
-		//projectile.projectile.x = std::clamp(projectile.projectile.x, affichage.depart.x, affichage.depart.x);
-	}
+int Player::Timetoshoot(int startingcount) {
+    for (int i = startingcount; i >= 0; --i) {
+
+
+
+        if (i > 0) {
+            std::this_thread::sleep_for(std::chrono::seconds(5));
+        }
+    }
+    return startingcount;
+}
+
+std::vector<Projectile*> playerprojectiles;
+void Player::Playerprojectile(Temps& temps, Affichage& affichage) {
+
+    if (Timetoshoot(5) == 1) {
+        Projectile* p = new Projectile();
+        p->projectileX = affichage.Drone.x;
+        p->projectileY = affichage.Drone.y + (affichage.Drone.h / 2.0f);
+        playerprojectiles.push_back(p);
+    }
+
+
+    for (int i = 0; i < static_cast<int>(playerprojectiles.size()); ) {
+        Projectile* p = playerprojectiles[i];
+        p->projectileX -= 300.0f * temps.deltaTemps;
+
+
+        if (p->projectileX < 0.0f) {
+            delete p;
+            playerprojectiles.erase(playerprojectiles.begin() + i);
+        }
+        else {
+            i++;
+        }
+    }
 }

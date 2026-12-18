@@ -17,6 +17,13 @@
 #include "Navi.h"
 #include "Boss.h"
 #include <vector>
+bool verifierCollision(const SDL_FRect& a, const SDL_FRect& b) {
+	return (a.x < b.x + b.w &&
+		a.x + a.w > b.x &&
+		a.y < b.y + b.h &&
+		a.y + a.h > b.y);
+}
+
 int main(int, char**)
 {
 	Event event;
@@ -64,16 +71,34 @@ int main(int, char**)
 
 		SDL_RenderTexture(affichage.rendu, affichage.imageBoss, nullptr, &affichage.rectBoss);
 
+		auto gererProjectilesEnnemis = [&](std::vector<Projectile*>& projectiles, int degats) {
+			for (int i = 0; i < static_cast<int>(projectiles.size()); ) {
+				Projectile* p = projectiles[i];
+				SDL_FRect rectProj{ p->projectileX, p->projectileY, 16.0f, 16.0f };
+
+				if (verifierCollision(rectProj, affichage.Drone)) {
+					player.SetLife(player.GetLife() - degats);
+					delete p;
+					projectiles.erase(projectiles.begin() + i);
+				}
+				else {
+					i++;
+				}
+			}
+			};
 
 		for (Enemy* enemy : level.enemies) {
 			if (LightDrone* ld = dynamic_cast<LightDrone*>(enemy)) {
+				gererProjectilesEnnemis(ld->lightdroneprojectiles, ld->GetDamage());
 				ld->LightDroneprojectile(temps, affichage);
 				for (Projectile* p : ld->lightdroneprojectiles) {
 					SDL_FRect rectProj{ p->projectileX, p->projectileY, 16.0f, 16.0f };
 					SDL_RenderTexture(affichage.rendu, affichage.imageprojectile, &affichage.Projectileframes[0], &rectProj);
+
 				}
 			}
 			else if (HeavyDrone* hd = dynamic_cast<HeavyDrone*>(enemy)) {
+				gererProjectilesEnnemis(hd->heavydroneprojectiles, hd->GetDamage());
 				hd->HeavyDroneprojectile(temps, affichage);
 				for (Projectile* p : hd->heavydroneprojectiles) {
 					SDL_FRect rectProj{ p->projectileX, p->projectileY, 16.0f, 16.0f };
@@ -81,6 +106,7 @@ int main(int, char**)
 				}
 			}
 			else if (Navi* n = dynamic_cast<Navi*>(enemy)) {
+				gererProjectilesEnnemis(n->naviprojectiles, n->GetDamage());
 				n->Naviprojectile(temps, affichage);
 				for (Projectile* p : n->naviprojectiles) {
 					SDL_FRect rectProj{ p->projectileX, p->projectileY, 16.0f, 16.0f };
@@ -88,11 +114,49 @@ int main(int, char**)
 				}
 			}
 			else if (Boss* b = dynamic_cast<Boss*>(enemy)) {
+				gererProjectilesEnnemis(b->bossprojectiles, b->GetDamage());
 				b->Bossprojectile(temps, affichage);
 				for (Projectile* p : b->bossprojectiles) {
 					SDL_FRect rectProj{ p->projectileX, p->projectileY, 16.0f, 16.0f };
 					SDL_RenderTexture(affichage.rendu, affichage.imageprojectile, &affichage.Projectileframes[0], &rectProj);
 				}
+			}
+		}
+		for (int i = 0; i < static_cast<int>(player.playerProjectiles.size()); ) {
+			Projectile* p = player.playerProjectiles[i];
+			SDL_FRect rectProj{ p->projectileX, p->projectileY, 16.0f, 16.0f };
+			bool aTouche = false;
+
+			for (int j = 0; j < static_cast<int>(level.enemies.size()); ) {
+				Enemy* enemy = level.enemies[j];
+				SDL_FRect rectEnemy{
+					static_cast<float>(enemy->GetPositionX()),
+					static_cast<float>(enemy->GetPositionY()),
+					enemy->GetWide(),
+					enemy->GetHeight()
+				};
+
+				if (verifierCollision(rectProj, rectEnemy)) {
+					enemy->SetLife(enemy->GetLife() - player.GetDamage());
+					aTouche = true;
+
+					if (enemy->GetLife() <= 0) {
+						delete enemy;
+						level.enemies.erase(level.enemies.begin() + j);
+					}
+					break;
+				}
+				else {
+					j++;
+				}
+			}
+
+			if (aTouche) {
+				delete p;
+				player.playerProjectiles.erase(player.playerProjectiles.begin() + i);
+			}
+			else {
+				i++;
 			}
 		}
 		SDL_RenderPresent(affichage.rendu);

@@ -22,5 +22,6 @@ public:
 
 	void LightDroneMovement(Temps& temps, Affichage& affichage);
 	void LightDroneprojectile(Temps& temps, Affichage& affichage);
+	void GetHit(Affichage& affichage);
 	int Timetoshoot(int startingcount);
 };

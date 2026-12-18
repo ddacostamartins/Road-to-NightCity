@@ -24,4 +24,7 @@ public:
 	void touchesdeplacement();
 	void deplacerDrone(Temps& temps, Affichage& affichage);
 	void deplacerPlayerprojectile(Temps& temps, Affichage& affichage, Projectile& projectile);
+	int Timetoshoot(int startingcount);
+	void Playerprojectile(Temps& temps, Affichage& affichage);
+
 };

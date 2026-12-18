@@ -51,5 +51,8 @@ void LightDrone::LightDroneprojectile(Temps& temps, Affichage& affichage) {
         }
     }
 }
+void LightDrone::GetHit(Affichage& affichage) {
+ 
+}
 //Use Timetoshoot(5) to shoot every 5 second
 
